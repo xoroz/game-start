@@ -27,7 +27,7 @@ Test screenshots and `best.txt` land in LÖVE's save dir for identity `stardrift
 - `game/` — the LÖVE source (`main.lua`, `audio.lua`, `scores.lua`, `conf.lua`). This is the only place to edit game code.
 - `web/leaderboard.js` — injected into the love.js `index.html` by `build.sh` (before `game.js`).
 - `server/` — leaderboard API (`leaderboard.py`, Python stdlib + SQLite) and its systemd unit. Deploy steps in README.md.
-- `update.sh` — server-side auto-deploy (root cron every 10 min in a clone at `/opt/stardrift`): ff-merges `origin/main`, runs `build.sh`, rsyncs `dist/web/` to `WEB_ROOT`, restarts `stardrift-leaderboard` only if `server/` changed. Anything pushed to `main` goes live within 10 minutes.
+- `update.sh` — server-side auto-deploy (root cron every 10 min in a clone at `/opt/stardrift`): ff-merges `origin/main`, runs `build.sh`, rsyncs `dist/web/` to `WEB_ROOT`, restarts `stardrift-leaderboard` only if `server/` changed. Anything pushed to `main` goes live within 10 minutes. On sysmini (apps.texngo.it) the wrapper instead calls `~/scripts/app-update.sh` with `USER_UNITS="star-drift"`: the API is an on-demand systemd user unit (socket :3840 → app :13840, stops after 30 min idle; OPS-63, `~/scripts/ondemand/README.md`).
 - `port/` — PortMaster metadata and launcher (`Star Drift.sh`, `port.json`, `gameinfo.xml`, optional `screenshot.png`). The launcher sets `STARDRIFT_HANDHELD=1` and redirects `XDG_DATA_HOME` so saves stay inside the port folder.
 - `dist/` — build output, regenerated (`rm -rf`) by `build.sh`; gitignored, never edit by hand.
 - The game description is duplicated in `port/port.json` (`desc`) and `port/gameinfo.xml` — update both when features change.
